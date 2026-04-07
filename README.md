@@ -1,6 +1,14 @@
-# Podcast Downloader and Transcriber
+# PodScribe
 
-A Python project for downloading podcast episodes and transcribing them using OpenAI Whisper. This repository helps you archive and convert podcast audio files into text transcripts.
+A Python toolkit for downloading podcast episodes and transcribing them into text using OpenAI Whisper. Turn hours of audio into searchable, readable transcripts with just a few commands.
+
+## Why PodScribe?
+
+- **No time to listen?** Convert podcast episodes to text and read them at your own pace — skim, search, highlight, whatever suits you.
+- **Feed it to AI tools** — Drop transcripts into [NotebookLM](https://notebooklm.google.com/), ChatGPT, or Claude to generate summaries, extract key insights, or ask follow-up questions about the content.
+- **Build a personal knowledge base** — Archive your favorite podcasts as structured text. Full-text search across hundreds of episodes becomes trivial.
+- **Research & note-taking** — Journalists, analysts, and students can quickly locate quotes, data points, or arguments without re-listening.
+- **Accessibility** — Make audio content available to those who prefer or need text.
 
 ## Prerequisites
 
@@ -102,7 +110,7 @@ The notebook uses the `small` model by default. You can change it to:
 
 ## Performance Notes
 
-⚠️ **Important**: The transcription process can be **very slow** on CPU, especially for longer episodes. A 5-minute audio clip may take several minutes to transcribe on a standard CPU.
+The transcription process can be **very slow** on CPU, especially for longer episodes. A 5-minute audio clip may take several minutes to transcribe on a standard CPU.
 
 ### GPU Acceleration
 
@@ -123,7 +131,7 @@ To significantly speed up transcription, you can use an **NVIDIA GPU** with CUDA
 ## Project Structure
 
 ```
-podcast/
+PodScribe/
 ├── data/
 │   ├── audio/          # Downloaded podcast audio files
 │   └── text/           # Generated transcriptions
@@ -140,12 +148,3 @@ podcast/
 - **FFmpeg not found**: Make sure FFmpeg is installed and available in your PATH
 - **CUDA errors**: If you have an NVIDIA GPU but see CPU usage, check that PyTorch was installed with CUDA support
 - **Out of memory**: Try using a smaller Whisper model (`tiny` or `base`) or process shorter audio segments
-
-## Summary
-
-This project provides a complete workflow for:
-1. Downloading podcast episodes using `podcast-archiver`
-2. Transcribing audio files using OpenAI Whisper
-3. Organizing both audio and text files in a structured directory
-
-The transcription process is CPU-intensive and can be slow, but GPU acceleration with NVIDIA CUDA can dramatically improve performance.
